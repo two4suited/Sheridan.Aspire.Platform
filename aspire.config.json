@@ -1,0 +1,15 @@
+{
+  "integrationSources": {
+    "sheridan": {
+      "source": "https://api.nuget.org/v3/index.json",
+      "patterns": ["Sheridan.Aspire.Pulumi", "Sheridan.Aspire.Pulumi.*"]
+    }
+  },
+  "templateSources": {
+    "sheridan": {
+      "displayName": "Sheridan templates",
+      "repository": "https://github.com/two4suited/Sheridan.Templates.git",
+      "path": "templates"
+    }
+  }
+}
