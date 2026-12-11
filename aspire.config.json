@@ -1,4 +1,12 @@
 {
+  "skillSources": {
+    "sheridan": {
+      "repository": "https://github.com/two4suited/Sheridan.Skills.git",
+      "ref": "08e2972827dff63c25de7c057d519908a0a082ea",
+      "marketplace": "sheridan",
+      "plugins": ["sheridan-skills"]
+    }
+  },
   "integrationSources": {
     "sheridan": {
       "source": "https://api.nuget.org/v3/index.json",
