@@ -26,13 +26,15 @@ $env:ASPIRE_INIT_SOURCE_URL = "https://github.com/two4suited/Sheridan.Aspire.Pla
 
 The CLI shows what the source contains and warns that it can run code on your machine. Accept it only if you trust every repository and feed listed.
 
+To create an app or add Aspire to an existing codebase, the commands are `aspire new` and `aspire init`; both offer the source.
+
 ### New app
 
 ```bash
 aspire new
 ```
 
-Choose one of the Sheridan templates from the list. To run one without this config source:
+Choose one of the Sheridan templates from the list. To create an app from one without this config source:
 
 ```bash
 aspire new --template-repository https://github.com/two4suited/Sheridan.Templates --template-path templates/aspire-azure-pulumi-starter --name MyApp --output ./MyApp
@@ -40,7 +42,7 @@ aspire new --template-repository https://github.com/two4suited/Sheridan.Template
 
 ### Existing app
 
-From the app's folder:
+From the app's folder, with `ASPIRE_INIT_SOURCE_URL` set. Commit your work first: `aspire update` also does its normal job of updating the app's packages.
 
 ```bash
 aspire update --use-config-source
@@ -49,13 +51,17 @@ aspire agent init
 
 `aspire update --use-config-source` copies `skillSources` and `integrationSources` into the app's `aspire.config.json` and records the source under `configSource`. Template sources aren't copied. `aspire add` then searches the Sheridan packages, and `aspire agent init` registers the skills plugin with your coding agent. For Claude Code, that is written to `.claude/settings.json`.
 
-To pick up later changes to this repository:
+To pick up later changes to this repository (this replaces local edits to `skillSources` and `integrationSources`):
 
 ```bash
 aspire update --config-source
 ```
 
 This doesn't move a skills commit that is already registered with your agent: `aspire agent init` keeps it. For Claude Code, change the `ref` of the `sheridan` marketplace in `.claude/settings.json` yourself.
+
+### Opt out
+
+Declining the source records `"configSource": { "optOut": true }` in the app's `aspire.config.json`, and the CLI stops offering it for that app. You can also set it yourself. It doesn't remove settings already applied. To opt back in, delete the `configSource` property and run `aspire update --use-config-source`.
 
 ## Move the skills pin
 
