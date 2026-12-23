@@ -52,7 +52,7 @@ aspire update --use-config-source
 aspire agent init
 ```
 
-`aspire update --use-config-source` copies `skillSources` and `integrationSources` into the app's `aspire.config.json` and records the source under `configSource`. Template sources aren't copied. If the app had entries of its own, look at `git diff aspire.config.json` and add them back next to `sheridan`. `aspire add` then searches the Sheridan packages, and `aspire agent init` registers the skills plugin with your coding agent. For Claude Code, that is written to `.claude/settings.json`.
+`aspire update --use-config-source` copies `skillSources` and `integrationSources` into the app's `aspire.config.json` and records the source under `configSource`. Template sources aren't copied. If the app had entries of its own, look at `git diff aspire.config.json` and add them back next to `sheridan`. `aspire add` then searches the Sheridan packages, and `aspire agent init` registers the skills plugin with your coding agent. That is written to `.claude/settings.json` for Claude Code and `.github/copilot/settings.json` for Copilot.
 
 To pick up later changes to this repository (this replaces both sections again, so your own entries have to be added back each time):
 
@@ -60,9 +60,9 @@ To pick up later changes to this repository (this replaces both sections again, 
 aspire update --config-source
 ```
 
-This doesn't move a skills commit that is already registered with your agent: `aspire agent init` keeps it. For Claude Code, change the `ref` of the `sheridan` marketplace in `.claude/settings.json` yourself.
+This doesn't move a skills commit that is already registered with your agent: `aspire agent init` keeps it. Change the `ref` of the `sheridan` marketplace yourself, in `.claude/settings.json` and `.github/copilot/settings.json`, whichever the app has.
 
-An app set up before the plugin was renamed enables `sheridan-skills`, which holds every skill, the GitHub workflow ones included. When you move its `ref`, also change `sheridan-skills@sheridan` to `sheridan-aspire@sheridan` under `enabledPlugins` in `.claude/settings.json` and `.github/copilot/settings.json`, whichever the app has.
+An app set up before the plugin was renamed enables `sheridan-skills`, which holds every skill, the GitHub workflow ones included. `aspire agent init` adds `sheridan-aspire` next to it and keeps the old `ref`, where `sheridan-aspire` doesn't exist. So in the same files, move the `ref` and make `sheridan-aspire@sheridan` the only Sheridan entry under `enabledPlugins`: remove `sheridan-skills@sheridan`.
 
 ### Opt out
 
