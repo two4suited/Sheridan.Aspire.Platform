@@ -10,7 +10,7 @@ It needs Aspire CLI 17.0 or later.
 | --- | --- | --- | --- |
 | `templateSources` | The templates in [Sheridan.Templates](https://github.com/two4suited/Sheridan.Templates/tree/main/templates) | `aspire new` | Not pinned: follows `main` |
 | `integrationSources` | The [Sheridan.Aspire.Pulumi](https://github.com/two4suited/Sheridan.Aspire.Pulumi) packages on nuget.org | `aspire add` | Not pinned: whatever is published |
-| `skillSources` | The `sheridan-skills` plugin from [Sheridan.Skills](https://github.com/two4suited/Sheridan.Skills) | `aspire agent init` | Pinned to a commit (`ref`) |
+| `skillSources` | The `sheridan-aspire` plugin from [Sheridan.Skills](https://github.com/two4suited/Sheridan.Skills#readme): the Aspire, Pulumi, Entra and TypeSpec skills, without its GitHub workflow skills | `aspire agent init` | Pinned to a commit (`ref`) |
 
 ## Use it
 
@@ -62,6 +62,8 @@ aspire update --config-source
 
 This doesn't move a skills commit that is already registered with your agent: `aspire agent init` keeps it. For Claude Code, change the `ref` of the `sheridan` marketplace in `.claude/settings.json` yourself.
 
+An app set up before the plugin was renamed enables `sheridan-skills`, which holds every skill, the GitHub workflow ones included. When you move its `ref`, also change `sheridan-skills@sheridan` to `sheridan-aspire@sheridan` under `enabledPlugins` in `.claude/settings.json` and `.github/copilot/settings.json`, whichever the app has.
+
 ### Opt out
 
 Declining the source records `"configSource": { "optOut": true }` in the app's `aspire.config.json`, and the CLI stops offering it for that app. You can also set it yourself. It doesn't remove settings already applied. To opt back in, delete the `configSource` property and run `aspire update --use-config-source`.
@@ -72,7 +74,7 @@ After a change to the skills is merged in Sheridan.Skills:
 
 1. Review the commits since the current `ref`, because skills can run code.
 2. Set `skillSources.sheridan.ref` in `aspire.config.json` to the full 40-character commit ID on Sheridan.Skills `main`, and merge that through a pull request.
-3. In each app that uses the source, run `aspire update --config-source`, then update the agent's own pin as above.
+3. In each app that uses the source, run `aspire update --config-source`, then update the agent's own pin, and the plugin name if it changed, as above.
 
 Templates and packages need no change here.
 
