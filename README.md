@@ -26,7 +26,7 @@ $env:ASPIRE_INIT_SOURCE_URL = "https://github.com/two4suited/Sheridan.Aspire.Pla
 
 The CLI shows what the source contains and warns that it can run code on your machine. Accept it only if you trust every repository and feed listed.
 
-To create an app or add Aspire to an existing codebase, the commands are `aspire new` and `aspire init`; both offer the source. In an existing app, a plain `aspire update` offers it too, and its prompt defaults to yes.
+To create an app or add Aspire to an existing codebase, the commands are `aspire new` and `aspire init`; both offer the source. In an existing app that hasn't adopted or declined it, a plain `aspire update` offers it too, and its prompt defaults to yes, which [replaces the app's own sources](#existing-app).
 
 ### New app
 
@@ -48,6 +48,7 @@ From the app's folder, with `ASPIRE_INIT_SOURCE_URL` set. Commit your work first
 
 ```bash
 aspire update --use-config-source
+# add your own skillSources and integrationSources entries back now (see git diff aspire.config.json)
 aspire agent init
 ```
 
