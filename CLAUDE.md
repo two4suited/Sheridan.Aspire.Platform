@@ -2,6 +2,10 @@
 
 The Aspire configuration source for the Sheridan templates, packages and skills. See [README.md](README.md).
 
+## Checks
+
+Before merging, run `scripts/check.sh`, and say on the pull request that it passed. There are no GitHub Actions workflows here; a new one that runs on pull requests should skip its jobs for the owner's.
+
 ## Working on issues
 
 Follow the [`work-on-issue`](https://github.com/two4suited/Sheridan.Skills/blob/main/skills/work-on-issue/SKILL.md) and [`review-and-merge`](https://github.com/two4suited/Sheridan.Skills/blob/main/skills/review-and-merge/SKILL.md) skills.
