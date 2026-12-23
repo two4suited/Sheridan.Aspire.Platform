@@ -2,7 +2,7 @@
   "skillSources": {
     "sheridan": {
       "repository": "https://github.com/two4suited/Sheridan.Skills.git",
-      "ref": "b2c359aaf5b62d634bf33144d3519a1640b6bd0b",
+      "ref": "a42c7d72b4d3193e6b9d98eac996f9c9e4c31d0a",
       "marketplace": "sheridan",
       "plugins": ["sheridan-skills"]
     }
