@@ -26,7 +26,7 @@ $env:ASPIRE_INIT_SOURCE_URL = "https://github.com/two4suited/Sheridan.Aspire.Pla
 
 The CLI shows what the source contains and warns that it can run code on your machine. Accept it only if you trust every repository and feed listed.
 
-To create an app or add Aspire to an existing codebase, the commands are `aspire new` and `aspire init`; both offer the source.
+To create an app or add Aspire to an existing codebase, the commands are `aspire new` and `aspire init`; both offer the source. In an existing app, a plain `aspire update` offers it too, and its prompt defaults to yes.
 
 ### New app
 
@@ -42,16 +42,18 @@ aspire new --template-repository https://github.com/two4suited/Sheridan.Template
 
 ### Existing app
 
-From the app's folder, with `ASPIRE_INIT_SOURCE_URL` set. Commit your work first: `aspire update` also does its normal job of updating the app's packages.
+**Adopting the source replaces the app's own `skillSources` and `integrationSources`.** Both sections are replaced as a whole, so private feeds, team skills and `"default": { "enabled": false }` entries in them are removed.
+
+From the app's folder, with `ASPIRE_INIT_SOURCE_URL` set. Commit your work first: `aspire update` also does its normal job of updating the app's packages, and Git is how you get your entries back.
 
 ```bash
 aspire update --use-config-source
 aspire agent init
 ```
 
-`aspire update --use-config-source` copies `skillSources` and `integrationSources` into the app's `aspire.config.json` and records the source under `configSource`. Template sources aren't copied. `aspire add` then searches the Sheridan packages, and `aspire agent init` registers the skills plugin with your coding agent. For Claude Code, that is written to `.claude/settings.json`.
+`aspire update --use-config-source` copies `skillSources` and `integrationSources` into the app's `aspire.config.json` and records the source under `configSource`. Template sources aren't copied. If the app had entries of its own, look at `git diff aspire.config.json` and add them back next to `sheridan`. `aspire add` then searches the Sheridan packages, and `aspire agent init` registers the skills plugin with your coding agent. For Claude Code, that is written to `.claude/settings.json`.
 
-To pick up later changes to this repository (this replaces local edits to `skillSources` and `integrationSources`):
+To pick up later changes to this repository (this replaces both sections again, so your own entries have to be added back each time):
 
 ```bash
 aspire update --config-source
