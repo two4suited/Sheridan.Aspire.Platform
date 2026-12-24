@@ -24,7 +24,7 @@ export ASPIRE_INIT_SOURCE_URL=https://github.com/two4suited/Sheridan.Aspire.Plat
 $env:ASPIRE_INIT_SOURCE_URL = "https://github.com/two4suited/Sheridan.Aspire.Platform.git"
 ```
 
-The CLI shows what the source contains and warns that it can run code on your machine. Accept it only if you trust every repository and feed listed.
+Before you accept, the CLI shows only this repository's address and warns that the source can run code on your machine. It doesn't list what is inside, so read [`aspire.config.json`](aspire.config.json) first, and accept only if you trust every repository and feed in it. `--use-config-source` accepts without asking.
 
 To create an app or add Aspire to an existing codebase, the commands are `aspire new` and `aspire init`; both offer the source. In an existing app that hasn't adopted or declined it, a plain `aspire update` offers it too, and its prompt defaults to yes, which [replaces the app's own sources](#existing-app).
 
@@ -52,7 +52,7 @@ aspire update --use-config-source
 aspire agent init
 ```
 
-`aspire update --use-config-source` copies `skillSources` and `integrationSources` into the app's `aspire.config.json` and records the source under `configSource`. Template sources aren't copied. If the app had entries of its own, look at `git diff aspire.config.json` and add them back next to `sheridan`. `aspire add` then searches the Sheridan packages, and `aspire agent init` registers the skills plugin with your coding agent. That is written to `.claude/settings.json` for Claude Code and `.github/copilot/settings.json` for Copilot.
+`aspire update --use-config-source` copies `skillSources` and `integrationSources` into the app's `aspire.config.json` and records the source under `configSource`. Template sources aren't copied. If the app had entries of its own, look at `git diff aspire.config.json` and add them back next to `sheridan`. `aspire add` then searches the Sheridan packages, and `aspire agent init` registers the skills plugin with your coding agent. That is written to `.claude/settings.json` for Claude Code and `.github/copilot/settings.json` for Copilot. OpenCode doesn't get the Sheridan skills: it only registers sources that publish an OpenCode skills catalog, which this one doesn't, and `aspire agent init` skips them without a message.
 
 To pick up later changes to this repository (this replaces both sections again, so your own entries have to be added back each time):
 
@@ -60,13 +60,34 @@ To pick up later changes to this repository (this replaces both sections again, 
 aspire update --config-source
 ```
 
-This doesn't move a skills commit that is already registered with your agent: `aspire agent init` keeps it. Change the `ref` of the `sheridan` marketplace yourself, in `.claude/settings.json` and `.github/copilot/settings.json`, whichever the app has.
+This doesn't move a skills commit that is already registered with your agent: `aspire agent init` keeps it, and the "Git ref" it prints is the configured commit, not necessarily the one the agent uses. Change the `ref` of the `sheridan` marketplace yourself, in `.claude/settings.json` and `.github/copilot/settings.json`, whichever the app has. If you installed the skills with the Global scope, change it in your user-level settings instead.
 
 An app set up before the plugin was renamed enables `sheridan-skills`, which holds every skill, the GitHub workflow ones included. `aspire agent init` adds `sheridan-aspire` next to it and keeps the old `ref`, where `sheridan-aspire` doesn't exist. So in the same files, move the `ref` and make `sheridan-aspire@sheridan` the only Sheridan entry under `enabledPlugins`: remove `sheridan-skills@sheridan`.
 
 ### Opt out
 
 Declining the source records `"configSource": { "optOut": true }` in the app's `aspire.config.json`, and the CLI stops offering it for that app. You can also set it yourself. It doesn't remove settings already applied. To opt back in, delete the `configSource` property and run `aspire update --use-config-source`.
+
+## Automation and pinning
+
+With `ASPIRE_INIT_SOURCE_URL` set, a command run with `--non-interactive` (in CI, or by an agent) has to say whether to use the source. This includes the `aspire new --template-repository` command above:
+
+```bash
+aspire new <template> --non-interactive --use-config-source        # accept
+aspire new <template> --non-interactive --use-config-source false  # decline
+```
+
+`aspire init` takes the same option. `aspire update` also needs `--yes`:
+
+```bash
+aspire update --yes --non-interactive --use-config-source   # adopt the source
+aspire update --yes --non-interactive --config-source       # refresh an app that has it
+```
+
+Two more variables, read only when `ASPIRE_INIT_SOURCE_URL` is set ([Aspire docs](https://aspire.dev/extensibility/config-sources/)):
+
+- `ASPIRE_INIT_SOURCE_REF`: a branch or full commit ID of this repository. Set it to a commit you have reviewed, so that a later change here isn't picked up unnoticed. It doesn't pin the templates or packages, whose versions are in the table above.
+- `ASPIRE_INIT_SOURCE_README_URL`: a "read more" link shown with the consent prompt.
 
 ## Move the skills pin
 
