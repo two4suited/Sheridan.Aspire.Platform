@@ -70,23 +70,22 @@ Declining the source records `"configSource": { "optOut": true }` in the app's `
 
 ## Automation and pinning
 
-With `ASPIRE_INIT_SOURCE_URL` set, a command run with `--non-interactive` (in CI, or by an agent) has to say whether to use the source. This includes the `aspire new --template-repository` command above:
+With `ASPIRE_INIT_SOURCE_URL` set, `aspire new` and `aspire init` run with `--non-interactive` (in CI, or by an agent) fail unless you say whether to use the source. This includes the `--template-repository` command above:
 
 ```bash
-aspire new <template> --non-interactive --use-config-source        # accept
-aspire new <template> --non-interactive --use-config-source false  # decline
+aspire new --template-repository https://github.com/two4suited/Sheridan.Templates --template-path templates/aspire-azure-pulumi-starter --name MyApp --output ./MyApp --non-interactive --use-config-source false
 ```
 
-`aspire init` takes the same option. `aspire update` also needs `--yes`:
+Use `--use-config-source` to accept the source, or `--use-config-source false` to decline it. `aspire update` doesn't ask when unattended: without the flag it leaves the source alone. It also needs `--yes`:
 
 ```bash
 aspire update --yes --non-interactive --use-config-source   # adopt the source
 aspire update --yes --non-interactive --config-source       # refresh an app that has it
 ```
 
-Two more variables, read only when `ASPIRE_INIT_SOURCE_URL` is set ([Aspire docs](https://aspire.dev/extensibility/config-sources/)):
+Two more variables ([Aspire docs](https://aspire.dev/extensibility/config-sources/)):
 
-- `ASPIRE_INIT_SOURCE_REF`: a branch or full commit ID of this repository. Set it to a commit you have reviewed, so that a later change here isn't picked up unnoticed. It doesn't pin the templates or packages, whose versions are in the table above.
+- `ASPIRE_INIT_SOURCE_REF`: a branch or full commit ID of this repository, read only when `ASPIRE_INIT_SOURCE_URL` is set. Set it to a commit you have reviewed, so that a later change here isn't picked up unnoticed. The templates and packages stay unpinned (see the table above). The value is saved in the app as `configSource.ref`, and `aspire update --config-source` uses the saved value, not the variable. So to move a pinned app, edit `configSource.ref` in its `aspire.config.json` first, then refresh.
 - `ASPIRE_INIT_SOURCE_README_URL`: a "read more" link shown with the consent prompt.
 
 ## Move the skills pin
@@ -95,7 +94,7 @@ After a change to the skills is merged in Sheridan.Skills:
 
 1. Review the commits since the current `ref`, because skills can run code.
 2. Set `skillSources.sheridan.ref` in `aspire.config.json` to the full 40-character commit ID on Sheridan.Skills `main`, and merge that through a pull request.
-3. In each app that uses the source, run `aspire update --config-source`, then update the agent's own pin, and the plugin name if it changed, as above.
+3. In each app that uses the source, run `aspire update --config-source` (first move `configSource.ref`, if the app has one, as [above](#automation-and-pinning)), then update the agent's own pin, and the plugin name if it changed, as above.
 
 Templates and packages need no change here.
 
