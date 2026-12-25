@@ -4,7 +4,7 @@ The Aspire configuration source for the Sheridan templates, packages and skills.
 
 ## Checks
 
-Before merging, run `scripts/check.sh`, and say on the pull request that it passed. There are no GitHub Actions workflows here; a new one that runs on pull requests should skip its jobs for the owner's.
+Before merging, run `scripts/check.sh`, and say on the pull request that it passed. The one GitHub Actions workflow, `docs.yml`, builds and deploys the [docs site](docs) and skips its jobs on the owner's pull requests; a new one that runs on pull requests needs the same `if` on its jobs. The site's Guide page is generated from the README.
 
 ## Working on issues
 
