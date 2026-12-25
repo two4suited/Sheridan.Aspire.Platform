@@ -6,6 +6,8 @@ const readme = readFileSync(new URL('../../README.md', import.meta.url), 'utf8')
 
 const body = readme
   .replace(/^# .*\n/, '')
+  // The site doesn't link to itself.
+  .replace(/\n\[Documentation site\]\(.*\n/, '')
   // "Issues" is about working on this repository, not about using it.
   .replace(/\n## Issues\n[\s\S]*?(?=\n## |$)/, '')
   // Links to files in the repository go to GitHub.
