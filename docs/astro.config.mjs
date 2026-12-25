@@ -22,7 +22,7 @@ export default defineConfig({
             { label: 'Sheridan.Aspire.Pulumi', link: 'https://brianpsheridan.com/Sheridan.Aspire.Pulumi/' },
             { label: 'Sheridan.Templates', link: 'https://brianpsheridan.com/Sheridan.Templates/' },
             { label: 'Sheridan.Typespec.Aspnet', link: 'https://brianpsheridan.com/Sheridan.Typespec.Aspnet/' },
-            { label: 'Sheridan.Skills (README)', link: 'https://github.com/two4suited/Sheridan.Skills#readme' },
+            { label: 'Sheridan.Skills', link: 'https://brianpsheridan.com/Sheridan.Skills/' },
           ],
         },
       ],
