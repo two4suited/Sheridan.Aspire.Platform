@@ -4,6 +4,8 @@ A [configuration source](https://aspire.dev/extensibility/config-sources/) for A
 
 It needs Aspire CLI 17.0 or later.
 
+[Documentation site](https://brianpsheridan.com/Sheridan.Aspire.Platform/), with links to the documentation of the other Sheridan projects.
+
 ## What it provides
 
 | Section | Provides | Used by | Version |

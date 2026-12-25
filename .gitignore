@@ -1,0 +1,5 @@
+node_modules/
+docs/dist/
+docs/.astro/
+# Written by docs/scripts/sync-readme.mjs from README.md
+docs/src/content/docs/guide.md

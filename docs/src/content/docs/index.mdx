@@ -1,0 +1,42 @@
+---
+title: Sheridan.Aspire.Platform
+description: The Aspire configuration source for the Sheridan templates, packages and agent skills.
+template: splash
+hero:
+  tagline: One Aspire configuration source for the Sheridan templates, NuGet packages and agent skills.
+  actions:
+    - text: Use the config source
+      link: /Sheridan.Aspire.Platform/guide/
+      icon: right-arrow
+    - text: GitHub
+      link: https://github.com/two4suited/Sheridan.Aspire.Platform
+      icon: external
+      variant: minimal
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## The projects
+
+<CardGrid>
+  <LinkCard
+    title="Sheridan.Aspire.Pulumi"
+    description="Aspire hosting integrations that provision Azure with Pulumi instead of Bicep. Comes to your app through aspire add."
+    href="https://brianpsheridan.com/Sheridan.Aspire.Pulumi/"
+  />
+  <LinkCard
+    title="Sheridan.Templates"
+    description="Templates for Aspire apps that provision Azure with Pulumi. Offered by aspire new."
+    href="https://brianpsheridan.com/Sheridan.Templates/"
+  />
+  <LinkCard
+    title="Sheridan.Typespec.Aspnet"
+    description="A TypeSpec emitter for ASP.NET Core servers in C#."
+    href="https://brianpsheridan.com/Sheridan.Typespec.Aspnet/"
+  />
+  <LinkCard
+    title="Sheridan.Skills"
+    description="Agent skills for Aspire, Pulumi, Entra and TypeSpec. Registered by aspire agent init. No documentation site yet: this opens the README."
+    href="https://github.com/two4suited/Sheridan.Skills#readme"
+  />
+</CardGrid>
